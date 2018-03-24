@@ -6,7 +6,7 @@ So, you just set up esphomelib for your ESP32/ESP8266, but sadly esphomelib is m
 
 In this guide, we will go through creating a custom sensor component for the [BMP180](https://www.adafruit.com/product/1603) pressure sensor (we will only do the pressure part, temperature is more or less the same). During this guide, you will learn how to 1. define a custom sensor esphomelib can use 2. go over how to register the sensor so that it will be shown inside Home Assistant and 3. leverage an existing arduino library for the BMP180 with esphomelib.
 
-This guide will require at least a bit of knowledge of C++, so be prepared for that. If you have any problems, I'm here to help :) (TODO: setup chat service, gitter?)
+This guide will require at least a bit of knowledge of C++, so be prepared for that. If you have any problems, I'm here to help :) https://gitter.im/esphomelib/Lobby
 
 ## Step 1: Custom Sensor Definition
 
