@@ -49,7 +49,7 @@ void setup() {
 
 You've just created your first esphomelib sensor 🎉. It doesn't do very much right now and is never registered, but it's a first step. 
 
-Let's now take a look at how a sensor works in esphomelib: A sensor is some hardware device (like a BMP180) that sends out new values like temperatures together with an accuracy for those values.
+Let's now take a look at how a sensor works in esphomelib: A sensor is some hardware device (like a BMP180) that sends out new values like temperatures.
 
 Like any Component in esphomelib, if it's registered in the Application, `setup()` will be called for you when `App.setup()` is run. `setup()` is also the place where you should do hardware initialization like setting [`pinMode()`](https://www.arduino.cc/reference/en/language/functions/digital-io/pinmode/). Next, every time `App.loop()` is called, your component will also receive a `loop()` call. This is the place where you should do stuff like querying a sensor for a new value like you might be used to do in an Arduino sketch.
 
@@ -85,10 +85,11 @@ Let's also now make our sensor actually *output* something (42 for now):
 // class CustomSensor ...
   // ... previous code
   void update() override {
-    push_new_value(42.0, 0);  // 42°C with an accuracy of 0 digits.
+    push_new_value(42.0);  // 42°C
   }
 
   std::string unit_of_measurement() override { return "°C"; }
+  int8_t accuracy_decimals() override { return 2; } // 2 decimal places of accuracy.
 };
 ```
 
@@ -175,10 +176,11 @@ class BMP180Sensor : public sensor::PollingSensorComponent {
 
   void update() override {
     int pressure = bmp.readPressure(); // in Pa, or 1/100 hPa
-    push_new_value(pressure / 100.0, 2); // convert to hPa, 2 decimal places of accuracy 
+    push_new_value(pressure / 100.0); // convert to hPa
   }
 
   std::string unit_of_measurement() override { return "hPa"; }
+  int8_t accuracy_decimals() override { return 2; } // 2 decimal places of accuracy.
 };
 ```
 
