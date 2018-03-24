@@ -95,7 +95,7 @@ Let's also now make our sensor actually *output* something (42 for now):
 
 Every time `update` is called we will now **push** a new value to the MQTT sensor component that's listening to our events. Additionally, we created a function that tells the sensor what unit of measurement the value is in, this is not strictly required and only used for a nice output in Home Assistant.
 
-## 2. Registering the custom sensor
+## Step 2: Registering the custom sensor
 
 Now we have our Custom Sensor set up, but unfortunately it doesn't do much right now. Actually ... it does nothing because it's never registered in the App, so esphomelib can't know about it. Let's change that.
 
@@ -139,7 +139,7 @@ App.register_component(custom_sensor);
 
 Lastly, we're setting up a `MQTTSensorComponent` for our sensor, this mqtt component will automatically set up a bunch of callbacks so that it can publish state changes to MQTT when you call `publish_new_value()`, create automatic MQTT discovery messages and setup a moving average over the sensor values (adjust these as you would with any other sensor).
 
-## 3. BMP180 support
+## Step 3: BMP180 support
 
 Let's finally make this custom sensor useful by adding the BMP180 aspect into it! A great feature of esphomelib is that you can just use all existing arduino libraries, amazing right? Now for this example we'll use the [Adafruit BMP085 Library](https://platformio.org/lib/show/525/Adafruit%20BMP085%20Library) library by Adafruit.
 
